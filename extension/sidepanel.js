@@ -51,7 +51,7 @@
 
   // אנשי קשר שלא נשמרו מופיעים ב-WhatsApp כמספר טלפון (למשל "+972 50-123-4567")
   const isPhone = (name) => /^[+\d\s\-().]+$/.test(name) && name.replace(/\D/g, '').length >= 7;
-  const collator = new Intl.Collator('he', { numeric: true, sensitivity: 'base' });
+  const collator = new Intl.Collator('id', { numeric: true, sensitivity: 'base' });
 
   // שמות לפי א"ב, ואחריהם מספרי טלפון
   function sortNames(names) {
@@ -59,11 +59,11 @@
   }
 
   function contactsInfo() {
-    if (!state.contacts.length) return 'עוד לא נסרקו אנשי קשר וקבוצות.';
-    const count = `${state.contacts.length} אנשי קשר וקבוצות`;
+    if (!state.contacts.length) return 'Kontak dan grup belum dipindai.';
+    const count = `${state.contacts.length} kontak dan grup`;
     if (!state.scannedAt) return count;
-    const when = new Date(state.scannedAt).toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' });
-    return `${count} · נסרקו ${when}`;
+    const when = new Date(state.scannedAt).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' });
+    return `${count} · dipindai ${when}`;
   }
 
   // ---------------- ניווט בין מסכים ----------------
@@ -74,8 +74,8 @@
     $('viewSend').hidden = view !== 'send';
     const list = currentList();
     $('title').textContent =
-      view === 'home' ? 'רשימות תפוצה'
-      : view === 'edit' ? (ui.draft && ui.draft.id ? 'עריכת רשימה' : 'רשימה חדשה')
+      view === 'home' ? 'WA Broadcast Lists'
+      : view === 'edit' ? (ui.draft && ui.draft.id ? 'Edit Daftar' : 'Buat Daftar')
       : (list ? list.name : '');
     if (view === 'home') renderHome();
     if (view === 'edit') renderEdit();
@@ -95,7 +95,7 @@
       name.textContent = list.name;
       const count = document.createElement('span');
       count.className = 'pill muted';
-      count.textContent = `${list.members.length} נמענים`;
+      count.textContent = `${list.members.length} penerima`;
       btn.append(name, count);
       btn.addEventListener('click', () => {
         ui.currentId = list.id;
@@ -158,18 +158,18 @@
         ul.append(li);
       });
     }
-    addSection('מסומנים', selected);
-    addSection('לא מסומנים', unselected);
+    addSection('Dipilih', selected);
+    addSection('Belum dipilih', unselected);
     ul.scrollTop = scrollTop;
 
     if (!ul.children.length) {
       const li = document.createElement('li');
       li.className = 'muted';
       li.style.padding = '10px';
-      li.textContent = all.length ? 'אין תוצאות.' : 'לחץ "סרוק מ-WhatsApp" כדי לטעון אנשי קשר וקבוצות.';
+      li.textContent = all.length ? 'Tidak ada hasil.' : 'Klik “Pindai dari WhatsApp” untuk memuat kontak dan grup.';
       ul.append(li);
     }
-    $('editCount').textContent = `${ui.draft.members.size} נבחרו`;
+    $('editCount').textContent = `${ui.draft.members.size} dipilih`;
   }
 
   $('contacts').addEventListener('change', (e) => {
@@ -197,12 +197,12 @@
   $('saveList').addEventListener('click', () => {
     const name = $('listName').value.trim();
     if (!name) {
-      showMsg($('editMsg'), 'יש לתת שם לרשימה.', 'error');
+      showMsg($('editMsg'), 'Masukkan nama daftar.', 'error');
       $('listName').focus();
       return;
     }
     if (ui.draft.members.size === 0) {
-      showMsg($('editMsg'), 'יש לבחור לפחות איש קשר או קבוצה אחת.', 'error');
+      showMsg($('editMsg'), 'Pilih minimal satu kontak atau grup.', 'error');
       return;
     }
     const members = sortNames(ui.draft.members);
@@ -224,7 +224,7 @@
   $('cancelEdit').addEventListener('click', () => show(ui.draft.id ? 'send' : 'home'));
 
   $('deleteList').addEventListener('click', () => {
-    if (!confirm(`למחוק את הרשימה "${ui.draft.name}"?`)) return;
+    if (!confirm(`Hapus daftar “${ui.draft.name}”?`)) return;
     state.lists = state.lists.filter((l) => l.id !== ui.draft.id);
     save(['lists']);
     ui.currentId = null;
@@ -233,11 +233,11 @@
 
   // ---------------- מסך שליחה ----------------
   const STATUS_LABELS = {
-    sending: ['בסבב הנוכחי', 'warn'],
-    sent: ['נשלח', ''],
-    'not-found': ['לא נמצא', 'error'],
-    failed: ['לא נשלח', 'error'],
-    pending: ['ממתין', 'muted'],
+    sending: ['Sedang diproses', 'warn'],
+    sent: ['Terkirim', ''],
+    'not-found': ['Tidak ditemukan', 'error'],
+    failed: ['Gagal dikirim', 'error'],
+    pending: ['Menunggu', 'muted'],
   };
 
   // הסטטוסים שייכים להודעה שנשלחה (list.sentMessage) – הטקסט + הקבצים המצורפים.
@@ -291,14 +291,14 @@
       if (isVideo) media.muted = true;
       const kind = document.createElement('span');
       kind.className = 'kind';
-      kind.textContent = isVideo ? 'וידאו' : 'תמונה';
+      kind.textContent = isVideo ? 'Video' : 'Foto';
       li.append(media, kind);
       if (!ui.running) {
         const remove = document.createElement('button');
         remove.type = 'button';
         remove.className = 'remove';
         remove.textContent = '×';
-        remove.setAttribute('aria-label', `הסר את ${file.name}`);
+        remove.setAttribute('aria-label', `Hapus ${file.name}`);
         remove.addEventListener('click', () => {
           ui.attachments.splice(index, 1);
           attachmentsChanged();
@@ -337,10 +337,10 @@
     const next = [...ui.attachments, ...media];
     const total = next.reduce((sum, f) => sum + f.size, 0);
     if (total > MAX_TOTAL_BYTES) {
-      showMsg($('attachMsg'), 'הקבצים גדולים מדי – עד 40MB ביחד.', 'error');
+      showMsg($('attachMsg'), 'Ukuran total lampiran terlalu besar. Maksimal 40 MB.', 'error');
       return;
     }
-    showMsg($('attachMsg'), media.length < files.length ? 'אפשר לצרף רק תמונות וסרטונים.' : '', 'error');
+    showMsg($('attachMsg'), media.length < files.length ? 'Hanya foto dan video yang dapat dilampirkan.' : '', 'error');
     ui.attachments = next;
     attachmentsChanged();
   });
@@ -383,7 +383,7 @@
 
     const status = activeStatus(list);
     const sent = list.members.filter((n) => status[n] === 'sent').length;
-    $('sendProgress').textContent = `נשלח ל-${sent} מתוך ${list.members.length}`;
+    $('sendProgress').textContent = `Terkirim ke ${sent} dari ${list.members.length}`;
     $('sendProgress').classList.toggle('warn', sent < list.members.length);
   }
 
@@ -406,7 +406,7 @@
 
   $('resetStatus').addEventListener('click', () => {
     const list = currentList();
-    if (!confirm('לאפס את סטטוס השליחה של כל הנמענים?')) return;
+    if (!confirm('Atur ulang status pengiriman semua penerima?')) return;
     list.status = {};
     save(['lists']);
     showMsg($('sendMsg'), '');
@@ -427,7 +427,7 @@
       let tabId = tab && tab.id;
       const timer = setTimeout(() => {
         chrome.tabs.onUpdated.removeListener(onUpdated);
-        reject(new Error('WhatsApp Web לא נטען בזמן.'));
+        reject(new Error('WhatsApp Web tidak selesai dimuat tepat waktu.'));
       }, 60000);
       function onUpdated(id, info) {
         if (id === tabId && info.status === 'complete') {
@@ -467,7 +467,7 @@
     const tabId = await navigateAndWait(await findWaTab(), url);
     ui.waTabId = tabId;
     const res = await sendWithRetry(tabId, msg, timeoutMs);
-    if (!res || !res.ok) throw new Error((res && res.error) || 'אין תשובה מהטאב של WhatsApp.');
+    if (!res || !res.ok) throw new Error((res && res.error) || 'Tidak ada respons dari tab WhatsApp.');
     return res;
   }
 
@@ -477,22 +477,22 @@
   //    אז מעריכים לפי הפעם הקודמת (scanStartupMs נשמר ב-storage) ומתחילים ב-8 שניות.
   // 2. בזמן הסריקה – content.js מדווח כמה נשאר לגלול.
   const DEFAULT_STARTUP_MS = 8000;
-  const DONT_TOUCH = 'המסך של WhatsApp נעול עד סוף הסריקה.';
+  const DONT_TOUCH = 'Layar WhatsApp terkunci hingga pemindaian selesai.';
   let scanMsgEl = null;
   let scanShownSec = Infinity;
   let scanPhase = null;       // 'starting' | 'preparing' | 'scanning'
   let startupTimer = null;
   let scanStartupMs = DEFAULT_STARTUP_MS;
 
-  const secondsText = (sec) => (sec === 1 ? 'כשנייה' : `כ-${sec} שניות`);
+  const secondsText = (sec) => (sec === 1 ? 'sekitar 1 detik' : `sekitar ${sec} detik`);
 
   function startStartupCountdown(msgEl) {
     const startedAt = Date.now();
     const tick = () => {
       if (scanPhase === 'scanning') return;
       const left = Math.ceil((scanStartupMs - (Date.now() - startedAt)) / 1000);
-      const when = left > 0 ? `בעוד ${secondsText(left)}` : 'בעוד רגע';
-      const what = scanPhase === 'preparing' ? 'WhatsApp נטען, מכין את הרשימה...' : 'פותח את WhatsApp Web...';
+      const when = left > 0 ? `dalam ${secondsText(left)}` : 'sebentar lagi';
+      const what = scanPhase === 'preparing' ? 'WhatsApp sedang dimuat, menyiapkan daftar...' : 'Membuka WhatsApp Web...';
       showMsg(msgEl, `${what}\nהסריקה תתחיל ${when}. ${DONT_TOUCH}`);
     };
     tick();
@@ -522,7 +522,7 @@
     }
     // לא נותנים למספר לקפוץ למעלה אם ההערכה משתנה תוך כדי
     scanShownSec = Math.max(1, Math.min(scanShownSec, Math.ceil(msg.remainingMs / 1000)));
-    showMsg(scanMsgEl, `סורק... נותרו ${secondsText(scanShownSec)} · נמצאו ${msg.found} עד עכשיו\n${DONT_TOUCH}`);
+    showMsg(scanMsgEl, `Memindai... tersisa ${secondsText(scanShownSec)} · ${msg.found} ditemukan sejauh ini\n${DONT_TOUCH}`);
   });
 
   async function scan(msgEl, btn) {
@@ -533,11 +533,11 @@
     scanStartedAt = startStartupCountdown(msgEl);
     try {
       const res = await openPickerAndRun('', { type: 'scanContacts' }, 15000);
-      if (!res.names.length) throw new Error('לא נמצאו אנשי קשר או קבוצות.');
+      if (!res.names.length) throw new Error('Kontak atau grup tidak ditemukan.');
       state.contacts = sortNames(res.names);
       state.scannedAt = new Date().toISOString();
       save(['contacts', 'scannedAt']);
-      showMsg(msgEl, `הסריקה הסתיימה. נמצאו ${res.names.length} אנשי קשר וקבוצות.`, 'ok');
+      showMsg(msgEl, `Pemindaian selesai. Ditemukan ${res.names.length} kontak dan grup.`, 'ok');
     } catch (err) {
       showMsg(msgEl, err.message, 'error');
     } finally {
@@ -564,8 +564,8 @@
   }
 
   const STOP_REASONS = {
-    closed: 'החלון נסגר בלי לחיצה על שלח. השליחה נעצרה.',
-    timeout: 'לא נלחץ "שלח" במשך 10 דקות. השליחה נעצרה.',
+    closed: 'Jendela ditutup tanpa menekan Kirim. Pengiriman dihentikan.',
+    timeout: 'Tombol “Kirim” tidak ditekan selama 10 menit. Pengiriman dihentikan.',
   };
 
   async function runTextSend(list, message, pending, sendMsg) {
@@ -575,7 +575,7 @@
       const batch = batches[i];
       batch.forEach((n) => ui.inFlight.add(n));
       renderSend();
-      showMsg(sendMsg, `סבב ${i + 1} מתוך ${batches.length}: מסמן נמענים...\nאחרי הסימון – לחץ על החץ הירוק ב-WhatsApp.`);
+      showMsg(sendMsg, `Putaran ${i + 1} dari ${batches.length}: memilih penerima...\nSetelah dipilih, klik tombol panah hijau di WhatsApp.`);
 
       const res = await openPickerAndRun(message, { type: 'selectAndWait', names: batch }, 15000);
       ui.inFlight.clear();
@@ -591,7 +591,7 @@
       if (res.outcome === 'none') continue; // אף נמען בסבב לא נמצא – עוברים הלאה
       if (!sent) {
         if (ui.stopRequested) return;
-        throw new Error(STOP_REASONS[res.outcome] || 'השליחה נעצרה.');
+        throw new Error(STOP_REASONS[res.outcome] || 'Pengiriman dihentikan.');
       }
       if (i < batches.length - 1) await sleep(BATCH_PAUSE_MS);
     }
@@ -606,7 +606,7 @@
       await sendWithRetry(tabId, { type: 'setAttachments', id: enc.id, files: enc.files }, 20000);
       res = await sendWithRetry(tabId, msg, 20000);
     }
-    if (!res || !res.ok) throw new Error((res && res.error) || 'אין תשובה מהטאב של WhatsApp.');
+    if (!res || !res.ok) throw new Error((res && res.error) || 'Tidak ada respons dari tab WhatsApp.');
     return res;
   }
 
@@ -616,7 +616,7 @@
   // • כמה קבצים – נמען אחד בכל פעם.
   async function runMediaSend(list, message, pending, sendMsg) {
     // פעם אחת בהתחלה: WhatsApp Web נקי (בלי חלון "שלח אל" פתוח מהשליחה הקודמת)
-    showMsg(sendMsg, 'פותח את WhatsApp Web...');
+    showMsg(sendMsg, 'Membuka WhatsApp Web...');
     const tabId = await navigateAndWait(await findWaTab(), WA_URL);
     ui.waTabId = tabId;
 
@@ -638,11 +638,11 @@
         batch.forEach((n) => ui.inFlight.add(n));
         renderSend();
         const done = list.members.filter((n) => list.status[n] === 'sent').length;
-        showMsg(sendMsg, `מעביר ל-${batch.length} נמענים (נשלח ל-${done} מתוך ${list.members.length})...\nאחרי הסימון – לחץ על החץ הירוק ב-WhatsApp.`);
+        showMsg(sendMsg, `Meneruskan ke ${batch.length} penerima (terkirim ke ${done} dari ${list.members.length})...\nSetelah dipilih, klik tombol panah hijau di WhatsApp.`);
 
         const res = await sendWithRetry(tabId, { type: 'forwardAndWait', sourceChat: source.chat, messageId: source.messageId, names: batch }, 20000);
         ui.inFlight.clear();
-        if (!res || !res.ok) throw new Error((res && res.error) || 'אין תשובה מהטאב של WhatsApp.');
+        if (!res || !res.ok) throw new Error((res && res.error) || 'Tidak ada respons dari tab WhatsApp.');
         if (res.unavailable) {
           // לא הצלחנו לפתוח את חלון ההעברה – ממשיכים נמען אחד בכל פעם
           source = null;
@@ -661,7 +661,7 @@
         if (res.outcome === 'none') continue;
         if (!sent) {
           if (ui.stopRequested) return;
-          throw new Error(STOP_REASONS[res.outcome] || 'השליחה נעצרה.');
+          throw new Error(STOP_REASONS[res.outcome] || 'Pengiriman dihentikan.');
         }
         if (queue.length) await sleep(BATCH_PAUSE_MS);
         continue;
@@ -672,7 +672,7 @@
       ui.inFlight.add(name);
       renderSend();
       const done = list.members.filter((n) => list.status[n] === 'sent').length;
-      showMsg(sendMsg, `פותח את "${name}" ומצרף את הקבצים (נשלח ל-${done} מתוך ${list.members.length})...\nבדוק ולחץ על כפתור השליחה ב-WhatsApp.`);
+      showMsg(sendMsg, `Membuka chat “${name}” dan melampirkan file (terkirim ke ${done} dari ${list.members.length})...\nPeriksa lalu klik tombol Kirim di WhatsApp.`);
 
       const res = await sendOneMedia(tabId, name, message);
       ui.inFlight.clear();
@@ -694,7 +694,7 @@
     const sendMsg = $('sendMsg');
     const withMedia = ui.attachments.length > 0;
     if (!message && !withMedia) {
-      showMsg(sendMsg, 'יש לכתוב הודעה או לצרף תמונה או סרטון.', 'error');
+      showMsg(sendMsg, 'Tulis pesan atau lampirkan foto maupun video.', 'error');
       $('sendMessage').focus();
       return;
     }
@@ -707,7 +707,7 @@
     }
     const pending = sortNames(list.members).filter((n) => list.status[n] !== 'sent');
     if (!pending.length) {
-      showMsg(sendMsg, 'ההודעה הזו כבר נשלחה לכל הנמענים.\nכתוב הודעה חדשה כדי לשלוח שוב, או "אפס סטטוסים" כדי לשלוח את אותה הודעה שוב.', 'ok');
+      showMsg(sendMsg, 'Pesan ini sudah dikirim ke semua penerima.\nTulis pesan baru untuk mengirim ulang, atau klik “Atur Ulang Status” untuk mengirim pesan yang sama lagi.', 'ok');
       return;
     }
 
@@ -720,9 +720,9 @@
       else await runTextSend(list, message, pending, sendMsg);
 
       const problems = list.members.filter((n) => ['not-found', 'failed'].includes(list.status[n])).length;
-      if (ui.stopRequested) showMsg(sendMsg, 'השליחה נעצרה. לחיצה על "שלח" תמשיך מהנמענים שנותרו.');
-      else if (problems) showMsg(sendMsg, `הסתיים. ${problems} נמענים לא נשלחו – בדוק את השמות שלהם.`, 'error');
-      else showMsg(sendMsg, 'ההודעה נשלחה לכל הנמענים.', 'ok');
+      if (ui.stopRequested) showMsg(sendMsg, 'Pengiriman dihentikan. Klik “Kirim” untuk melanjutkan ke penerima yang tersisa.');
+      else if (problems) showMsg(sendMsg, `Selesai. ${problems} penerima gagal dikirim. Periksa nama mereka.`, 'error');
+      else showMsg(sendMsg, 'Pesan berhasil dikirim ke semua penerima.', 'ok');
     } catch (err) {
       showMsg(sendMsg, `${err.message}\nלחיצה על "שלח" תמשיך מהנמענים שנותרו.`, 'error');
     } finally {
@@ -759,7 +759,7 @@
     a.download = `רשימות-תפוצה-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    showMsg($('backupMsg'), `יוצאו ${state.lists.length} רשימות ו-${state.contacts.length} אנשי קשר וקבוצות.`, 'ok');
+    showMsg($('backupMsg'), `${state.lists.length} daftar dan ${state.contacts.length} kontak/grup berhasil diekspor.`, 'ok');
   });
 
   $('importData').addEventListener('click', () => $('importFile').click());
@@ -773,11 +773,11 @@
       const data = JSON.parse(await file.text());
       const valid = data && data.app === BACKUP_APP && Array.isArray(data.lists)
         && data.lists.every((l) => l && typeof l.name === 'string' && Array.isArray(l.members));
-      if (!valid) throw new Error('הקובץ לא נראה כמו גיבוי של רשימות תפוצה.');
+      if (!valid) throw new Error('File ini bukan cadangan WA Broadcast Lists yang valid.');
 
       const existing = data.lists.filter((l) => state.lists.some((x) => x.name === l.name)).length;
-      const question = `לייבא ${data.lists.length} רשימות?`
-        + (existing ? `\n${existing} רשימות עם אותו שם יוחלפו בגרסה מהקובץ.` : '');
+      const question = `Impor ${data.lists.length} daftar?`
+        + (existing ? `\n${existing} daftar dengan nama yang sama akan diganti dengan versi dari file.` : '');
       if (!confirm(question)) return;
 
       data.lists.forEach((l) => {
@@ -799,9 +799,9 @@
       }
       await save(['lists', 'contacts', 'scannedAt']);
       renderHome();
-      showMsg(msgEl, `יובאו ${data.lists.length} רשימות.`, 'ok');
+      showMsg(msgEl, `${data.lists.length} daftar berhasil diimpor.`, 'ok');
     } catch (err) {
-      showMsg(msgEl, err instanceof SyntaxError ? 'הקובץ פגום.' : err.message, 'error');
+      showMsg(msgEl, err instanceof SyntaxError ? 'File rusak atau tidak dapat dibaca.' : err.message, 'error');
     }
   });
 
@@ -827,7 +827,7 @@
 
   function requestClose() {
     const busy = ui.running || scanMsgEl !== null;
-    if (busy && !confirm('יש שליחה או סריקה באמצע. לסגור את הפאנל ולעצור אותה?')) return;
+    if (busy && !confirm('Pengiriman atau pemindaian sedang berlangsung. Tutup panel dan hentikan proses?')) return;
     window.close();
     // גיבוי: אם window.close לא סגר את הפאנל – מבקשים מה-background לסגור דרך ה-API של Chrome
     setTimeout(() => { if (panelPort) panelPort.postMessage({ type: 'closeMe' }); }, 300);
