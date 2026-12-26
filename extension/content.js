@@ -26,8 +26,8 @@
       '[data-icon="wds-ic-send-filled"]',
       '[data-icon*="send"]',
       '[aria-label="Send"]',
-      '[aria-label="שליחה"]',
-      '[aria-label="שלח"]',
+      '[aria-label="Kirim"]',
+      '[aria-label="Kirim"]',
     ],
     chatList: '#pane-side',
   };
@@ -199,7 +199,7 @@
   async function selectAndWait(names) {
     const picker = await waitFor(findPicker, 30000);
     if (!picker) {
-      throw new Error('חלון בחירת הצ\'אטים לא נפתח. ודא שאתה מחובר ל-WhatsApp Web.');
+      throw new Error('Jendela pemilihan chat tidak terbuka. Pastikan Anda sudah masuk ke WhatsApp Web.');
     }
     await sleep(400);
 
@@ -224,7 +224,7 @@
   const CHAT = {
     // תיבת החיפוש של רשימת הצ'אטים – בעיצוב החדש של WhatsApp היא לא בהכרח בתוך #side,
     // אז מחפשים לפי התווית ("Search or start a new chat" / "חיפוש"), ואחר כך לפי מיקום.
-    searchLabel: /search|חיפוש|חפש|new chat|צ'אט חדש|צ׳אט חדש/i,
+    searchLabel: /search|cari|pencarian|chat baru|new chat|חיפוש|חפש|צ'אט חדש|צ׳אט חדש/i,
     searchBox: [
       '#side div[contenteditable="true"][role="textbox"]',
       '#side input[type="text"]',
@@ -246,7 +246,7 @@
       '[aria-label="Context menu"]',
       '[aria-label="תפריט הקשר"]',
     ],
-    forwardLabel: /^(forward|העברה|העבר|העברת הודעה)$/i,
+    forwardLabel: /^(forward|teruskan|teruskan pesan|העברה|העבר|העברת הודעה)$/i,
     forwardIcon: ['[data-icon="forward"]', '[data-icon="forward-refreshed"]', '[data-icon*="forward"]'],
   };
 
@@ -327,7 +327,7 @@
     if (!title) {
       // אחרי טעינה מחדש WhatsApp עדיין מצייר את הממשק ("Loading your chats") – מחכים לתיבת החיפוש
       search = await waitFor(findSearchBox, 30000);
-      if (!search) throw new Error('לא נמצאה תיבת החיפוש של WhatsApp. ודא שאתה מחובר.');
+      if (!search) throw new Error('Kolom pencarian WhatsApp tidak ditemukan. Pastikan Anda sudah masuk.');
       typeInto(search, searchQuery(name));
       title = await waitFor(() => findChatTitle(name), 5000);
     }
@@ -578,12 +578,12 @@
         + 'font:15px/1.5 -apple-system,"Segoe UI",Arial,sans-serif';
       const title = document.createElement('div');
       title.style.cssText = 'font-weight:700;font-size:17px;margin-bottom:6px;color:#128c7e';
-      title.textContent = 'סורק אנשי קשר וקבוצות';
+      title.textContent = 'Memindai kontak dan grup';
       const line = document.createElement('div');
       line.className = 'wa-bl-line';
       const note = document.createElement('div');
       note.style.cssText = 'margin-top:8px;font-size:13px;color:#6b7785';
-      note.textContent = 'המסך נעול עד סוף הסריקה – לא צריך לגעת בכלום.';
+      note.textContent = 'Layar terkunci hingga pemindaian selesai. Anda tidak perlu melakukan apa pun.';
       box.append(title, line, note);
       overlay.append(box);
       document.documentElement.append(overlay);
@@ -600,7 +600,7 @@
 
   function secondsText(ms) {
     const sec = Math.max(1, Math.ceil(ms / 1000));
-    return sec === 1 ? 'כשנייה' : `כ-${sec} שניות`;
+    return sec === 1 ? 'sekitar 1 detik' : `sekitar ${sec} detik`;
   }
 
   function report(msg) {
@@ -612,7 +612,7 @@
     const remainingPx = Math.max(0, scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop);
     const remainingSteps = Math.ceil(remainingPx / step) + (3 - stuck); // + בדיקות הסיום
     const remainingMs = remainingSteps * (STEP_MS + 30);
-    lockScreen(`נותרו ${secondsText(remainingMs)} · נמצאו ${found}`);
+    lockScreen(`Tersisa ${secondsText(remainingMs)} · ditemukan ${found}`);
     report({ phase: 'scanning', remainingMs, found });
   }
 
@@ -629,13 +629,13 @@
   }
 
   async function scanContacts() {
-    lockScreen('מכין את הסריקה...');
+    lockScreen('Menyiapkan pemindaian...');
     report({ phase: 'preparing' });
     try {
       // עדיפות לחלון "שלח אל" – הוא כולל גם אנשי קשר בלי שיחה, ואלה בדיוק השמות שהשליחה מחפשת
       const picker = await waitFor(findPicker, 20000);
       const root = picker || document.querySelector(SELECTORS.chatList);
-      if (!root) throw new Error('לא נמצאה רשימת צ\'אטים. ודא שאתה מחובר ל-WhatsApp Web.');
+      if (!root) throw new Error('Daftar chat tidak ditemukan. Pastikan Anda sudah masuk ke WhatsApp Web.');
       await sleep(600);
 
       // חיפוש שנשאר בחלון היה מסנן את הרשימה
@@ -648,7 +648,7 @@
       const names = new Set();
       const scroller = findScroller(root);
       if (scroller) {
-        lockScreen('גולל לראש הרשימה...');
+        lockScreen('Menggulir ke bagian atas daftar...');
         await scrollToTop(scroller);
         let stuck = 0;
         let last = -1;
@@ -714,7 +714,7 @@
   function togglePanel(anchor) {
     chrome.runtime.sendMessage({ type: 'togglePanel' }).then((res) => {
       if (res && res.ok) return;
-      showTip(anchor, 'לחץ על אייקון "רשימות תפוצה" בסרגל של Chrome כדי לפתוח את הפאנל.');
+      showTip(anchor, 'Klik ikon “WA Broadcast Lists” di toolbar Chrome untuk membuka panel.');
     }).catch(() => {});
   }
 
@@ -765,8 +765,8 @@
     if (template && template.className && typeof template.className === 'string') item.className = template.className;
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.title = 'רשימות תפוצה – פתיחה/סגירה';
-    btn.setAttribute('aria-label', 'פתיחה או סגירה של רשימות תפוצה');
+    btn.title = 'WA Broadcast Lists – Buka/Tutup';
+    btn.setAttribute('aria-label', 'Buka atau tutup WA Broadcast Lists');
     btn.style.cssText = 'width:40px;height:40px;padding:6px;margin:0 auto;display:block;border:0;border-radius:50%;'
       + 'background:transparent;cursor:pointer;transition:background .15s';
     btn.innerHTML = LOGO_SVG;
@@ -793,7 +793,7 @@
     const btn = document.createElement('button');
     btn.id = FLOAT_ID;
     btn.type = 'button';
-    btn.title = 'רשימות תפוצה';
+    btn.title = 'WA Broadcast Lists';
     btn.style.cssText = 'position:fixed;bottom:90px;right:20px;z-index:2147483647;width:44px;height:44px;padding:0;'
       + 'border:0;border-radius:50%;background:none;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)';
     btn.innerHTML = LOGO_SVG;
