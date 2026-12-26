@@ -310,14 +310,14 @@
     $('addFiles').disabled = ui.running;
     const n = ui.attachments.length;
     $('modeText').textContent = n === 1 && !ui.forwardFailed
-      ? 'עם קובץ אחד: הנמען הראשון מקבל אותו בשיחה שלו (התוסף מצרף את הקובץ וכותב את ההודעה ככיתוב, ואתה לוחץ שלח), '
-        + 'ואז התוסף מעביר את אותה הודעה לשאר – 5 נמענים בכל לחיצה על החץ הירוק. '
-        + 'הודעה שכתבת בעצמך ומעבירים לא מסומנת "הועברה". לא לסגור את הפאנל בזמן שליחה.'
+      ? 'Dengan satu file: penerima pertama mendapatkannya langsung di chat. Ekstensi melampirkan file dan menulis pesan sebagai keterangan; Anda yang menekan Kirim. '
+        + 'Setelah itu, ekstensi meneruskan pesan yang sama ke penerima lainnya, maksimal 5 penerima setiap kali. '
+        + 'Pesan yang Anda kirim sendiri lalu teruskan tidak diberi label “Diteruskan”. Jangan tutup panel selama proses pengiriman.'
       : n
-      ? 'עם כמה קבצים (או כשההעברה לא זמינה) השליחה היא לנמען אחד בכל פעם: התוסף פותח את השיחה, מצרף את הקבצים '
-        + 'וכותב את ההודעה ככיתוב, ואתה לוחץ שלח. כדי לשלוח ל-5 בכל פעם – צרף קובץ אחד. לא לסגור את הפאנל בזמן שליחה.'
-      : 'השליחה נעשית בסבבים של 5 נמענים. בכל סבב הנמענים מסומנים אוטומטית, '
-        + 'ואתה לוחץ על החץ הירוק ב-WhatsApp. אחרי הלחיצה הסבב הבא נפתח לבד. לא לסגור את הפאנל בזמן שליחה.';
+      ? 'Dengan beberapa file (atau jika fitur teruskan tidak tersedia), pengiriman dilakukan satu penerima setiap kali: ekstensi membuka chat dan melampirkan file '
+        + 'serta menulis pesan sebagai keterangan. Anda yang menekan Kirim. Untuk mengirim ke 5 penerima sekaligus, lampirkan satu file saja. Jangan tutup panel selama proses pengiriman.'
+      : 'Pengiriman dilakukan dalam beberapa putaran, maksimal 5 penerima setiap putaran. Penerima dipilih otomatis, '
+        + 'lalu Anda menekan tombol panah hijau di WhatsApp. Putaran berikutnya akan terbuka otomatis. Jangan tutup panel selama proses pengiriman.';
   }
 
   function attachmentsChanged() {
@@ -724,7 +724,7 @@
       else if (problems) showMsg(sendMsg, `Selesai. ${problems} penerima gagal dikirim. Periksa nama mereka.`, 'error');
       else showMsg(sendMsg, 'Pesan berhasil dikirim ke semua penerima.', 'ok');
     } catch (err) {
-      showMsg(sendMsg, `${err.message}\nלחיצה על "שלח" תמשיך מהנמענים שנותרו.`, 'error');
+      showMsg(sendMsg, `${err.message}\nKlik “Kirim” untuk melanjutkan ke penerima yang tersisa.`, 'error');
     } finally {
       ui.running = false;
       ui.inFlight.clear();
@@ -734,7 +734,7 @@
 
   $('stopSend').addEventListener('click', () => {
     ui.stopRequested = true;
-    showMsg($('sendMsg'), 'עוצר...');
+    showMsg($('sendMsg'), 'Menghentikan proses...');
     // משחרר את ההמתנה ללחיצה על "שלח" בטאב של WhatsApp
     if (ui.waTabId) chrome.tabs.sendMessage(ui.waTabId, { type: 'cancelWait' }).catch(() => {});
   });
@@ -756,7 +756,7 @@
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `רשימות-תפוצה-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `wa-broadcast-lists-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     showMsg($('backupMsg'), `${state.lists.length} daftar dan ${state.contacts.length} kontak/grup berhasil diekspor.`, 'ok');
