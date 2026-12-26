@@ -493,7 +493,7 @@
       const left = Math.ceil((scanStartupMs - (Date.now() - startedAt)) / 1000);
       const when = left > 0 ? `dalam ${secondsText(left)}` : 'sebentar lagi';
       const what = scanPhase === 'preparing' ? 'WhatsApp sedang dimuat, menyiapkan daftar...' : 'Membuka WhatsApp Web...';
-      showMsg(msgEl, `${what}\nהסריקה תתחיל ${when}. ${DONT_TOUCH}`);
+      showMsg(msgEl, `${what}\nPemindaian dimulai ${when}. ${DONT_TOUCH}`);
     };
     tick();
     startupTimer = setInterval(tick, 250);
