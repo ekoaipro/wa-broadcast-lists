@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="id" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<title>רשימות תפוצה</title>
+<title>WA Broadcast Lists</title>
 <style>
   :root {
     --bg: #f4f6f8;
@@ -22,7 +22,7 @@
   [hidden] { display: none !important; }
   body {
     margin: 0;
-    font: 14px/1.45 -apple-system, "Segoe UI", Arial, "Noto Sans Hebrew", sans-serif;
+    font: 14px/1.45 -apple-system, "Segoe UI", Arial, "Noto Sans", sans-serif;
     background: var(--bg);
     color: var(--text);
   }
@@ -78,7 +78,7 @@
   .msg.ok { color: var(--primary); }
   .muted { color: var(--muted); font-size: .82rem; }
 
-  /* רשימות בדף הבית */
+  /* Daftar di halaman utama */
   .lists { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .lists button {
     width: 100%; text-align: right; display: flex; justify-content: space-between; align-items: center;
@@ -86,7 +86,7 @@
   }
   .lists .name { font-weight: 600; }
 
-  /* בחירת אנשי קשר */
+  /* Pilih kontak */
   .contacts {
     list-style: none; margin: 8px 0 0; padding: 0;
     max-height: 45vh; overflow: auto;
@@ -105,14 +105,14 @@
   .contacts label:hover { background: #f9fafb; }
   .contacts input:checked + span { font-weight: 600; color: var(--primary); }
 
-  /* חברי רשימה בשליחה */
+  /* Anggota daftar saat pengiriman */
   .members { list-style: none; margin: 0; padding: 0; max-height: 40vh; overflow: auto; }
   .members li {
     display: flex; justify-content: space-between; align-items: center; gap: 6px;
     padding: 6px 0; border-bottom: 1px solid #eef0f2;
   }
   .members li:last-child { border-bottom: 0; }
-  /* קבצים מצורפים */
+  /* Lampiran */
   .attach-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .attach-list li {
     position: relative; width: 72px; height: 72px; border-radius: 8px; overflow: hidden;
@@ -137,92 +137,92 @@
 <body>
 
 <header>
-  <h1 id="title">רשימות תפוצה</h1>
+  <h1 id="title">WA Broadcast Lists</h1>
 </header>
 
 <main>
-  <!-- ================= דף הבית ================= -->
+  <!-- ================= Halaman utama ================= -->
   <div id="viewHome">
     <section class="card">
       <div class="row-between">
-        <h2>הרשימות שלי</h2>
-        <button type="button" class="primary" id="newList">+ רשימה חדשה</button>
+        <h2>Daftar Saya</h2>
+        <button type="button" class="primary" id="newList">+ Buat Daftar</button>
       </div>
       <ul id="lists" class="lists"></ul>
-      <div id="listsEmpty" class="muted">אין עדיין רשימות. לחץ "רשימה חדשה" כדי ליצור אחת.</div>
+      <div id="listsEmpty" class="muted">Belum ada daftar. Klik “Buat Daftar” untuk membuat daftar baru.</div>
     </section>
 
     <section class="card">
       <div class="row-between">
-        <h2>אנשי קשר וקבוצות</h2>
-        <button type="button" id="scanHome">סרוק מ-WhatsApp</button>
+        <h2>Kontak dan Grup</h2>
+        <button type="button" id="scanHome">Pindai dari WhatsApp</button>
       </div>
       <div id="contactsInfoHome" class="muted"></div>
       <div id="scanMsgHome" class="msg" aria-live="polite"></div>
     </section>
 
     <section class="card">
-      <div class="row-between"><h2>גיבוי והעברה</h2></div>
-      <p class="muted" style="margin: 0;">שמירת הרשימות, אנשי הקשר והקבוצות לקובץ, וטעינה שלהם בחזרה – למשל במחשב אחר או אחרי התקנה מחדש.</p>
+      <div class="row-between"><h2>Cadangkan dan Pulihkan</h2></div>
+      <p class="muted" style="margin: 0;">Simpan daftar, kontak, dan grup ke file, lalu pulihkan kembali—misalnya di komputer lain atau setelah memasang ulang ekstensi.</p>
       <div class="actions">
-        <button type="button" id="exportData">ייצוא לקובץ</button>
-        <button type="button" id="importData">ייבוא מקובץ</button>
+        <button type="button" id="exportData">Ekspor ke File</button>
+        <button type="button" id="importData">Impor dari File</button>
         <input type="file" id="importFile" accept=".json,application/json" hidden>
       </div>
       <div id="backupMsg" class="msg" aria-live="polite"></div>
     </section>
   </div>
 
-  <!-- ================= עריכת רשימה ================= -->
+  <!-- ================= Edit daftar ================= -->
   <div id="viewEdit" hidden>
     <section class="card">
-      <label class="field" for="listName">שם הרשימה</label>
-      <input type="text" id="listName" placeholder="למשל: מתנדבים – צפון">
+      <label class="field" for="listName">Nama Daftar</label>
+      <input type="text" id="listName" placeholder="Contoh: Pelanggan – Jakarta">
     </section>
 
     <section class="card">
       <div class="row-between">
-        <h2>חברי הרשימה</h2>
-        <span id="editCount" class="pill">0 נבחרו</span>
+        <h2>Anggota Daftar</h2>
+        <span id="editCount" class="pill">0 dipilih</span>
       </div>
       <div class="row-between">
         <span id="contactsInfoEdit" class="muted"></span>
-        <button type="button" id="scanEdit">סרוק מ-WhatsApp</button>
+        <button type="button" id="scanEdit">Pindai dari WhatsApp</button>
       </div>
       <div id="scanMsgEdit" class="msg" aria-live="polite"></div>
-      <input type="search" id="contactFilter" placeholder="חיפוש איש קשר או קבוצה...">
+      <input type="search" id="contactFilter" placeholder="Cari kontak atau grup...">
       <div class="actions">
-        <button type="button" class="link" id="selectVisible">סמן את כל המוצגים</button>
+        <button type="button" class="link" id="selectVisible">Pilih Semua yang Ditampilkan</button>
         <span class="muted">·</span>
-        <button type="button" class="link" id="clearMembers">נקה הכל</button>
+        <button type="button" class="link" id="clearMembers">Hapus Semua Pilihan</button>
         <span class="muted">·</span>
-        <label class="muted"><input type="checkbox" id="onlySelected"> רק מסומנים</label>
+        <label class="muted"><input type="checkbox" id="onlySelected"> Hanya yang Dipilih</label>
       </div>
       <ul id="contacts" class="contacts"></ul>
     </section>
 
     <div id="editMsg" class="msg error" aria-live="polite"></div>
     <div class="actions">
-      <button type="button" class="primary" id="saveList">שמור רשימה</button>
-      <button type="button" id="cancelEdit">ביטול</button>
-      <button type="button" class="danger" id="deleteList">מחק רשימה</button>
+      <button type="button" class="primary" id="saveList">Simpan Daftar</button>
+      <button type="button" id="cancelEdit">Batal</button>
+      <button type="button" class="danger" id="deleteList">Hapus Daftar</button>
     </div>
   </div>
 
-  <!-- ================= שליחה לרשימה ================= -->
+  <!-- ================= Kirim ke daftar ================= -->
   <div id="viewSend" hidden>
     <div class="actions" style="margin: 0 0 10px;">
-      <button type="button" id="backHome">→ כל הרשימות</button>
-      <button type="button" id="editList">ערוך רשימה</button>
+      <button type="button" id="backHome">→ Semua Daftar</button>
+      <button type="button" id="editList">Edit Daftar</button>
     </div>
 
     <section class="card">
-      <label class="field" for="sendMessage">הודעה</label>
-      <textarea id="sendMessage" placeholder="כתוב כאן את ההודעה..."></textarea>
+      <label class="field" for="sendMessage">Pesan</label>
+      <textarea id="sendMessage" placeholder="כתוב כאן את הPesan..."></textarea>
 
       <div class="row-between" style="margin: 12px 0 6px;">
-        <label class="field" style="margin: 0;">תמונות וסרטונים</label>
-        <button type="button" id="addFiles">+ הוספה</button>
+        <label class="field" style="margin: 0;">Foto dan Video</label>
+        <button type="button" id="addFiles">+ Tambahkan</button>
       </div>
       <input type="file" id="fileInput" accept="image/*,video/*" multiple hidden>
       <ul id="attachList" class="attach-list"></ul>
@@ -231,15 +231,15 @@
 
     <section class="card">
       <div class="row-between">
-        <h2>נמענים</h2>
+        <h2>Penerima</h2>
         <span id="sendProgress" class="pill warn"></span>
       </div>
       <ul id="members" class="members"></ul>
       <div id="sendMsg" class="msg" aria-live="polite"></div>
       <div class="actions">
-        <button type="button" class="primary" id="sendAll">שלח</button>
-        <button type="button" class="danger" id="stopSend" hidden>עצור</button>
-        <button type="button" id="resetStatus">אפס סטטוסים</button>
+        <button type="button" class="primary" id="sendAll">Kirim</button>
+        <button type="button" class="danger" id="stopSend" hidden>Berhenti</button>
+        <button type="button" id="resetStatus">Atur Ulang Status</button>
       </div>
       <div class="warning" id="modeText"></div>
     </section>
